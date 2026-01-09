@@ -1,0 +1,289 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  box-sizing: border-box;
+}
+
+/* Todos os elementos contenedores están coloreados
+para poder visualizar as caixas e detectar problemas */
+
+html {
+  font-size: 16px;
+  width: 100vw;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --card1-color: rgb(245, 42, 42);
+  --card2-color: rgb(127, 127, 223);
+  --card3-color: rgb(136, 136, 62);
+  --card4-color: rgb(119, 194, 255);
+  --card5-color: rgb(119, 194, 255);
+
+  --ceo-gradient: linear-gradient(
+    112deg,
+    #13131c 0%,
+    #2a2a3f 4%,
+    #3c3c5a 8%,
+    #505086 12%,
+    #5f5885 13.5%,
+    #7d718f 15%,
+    #998a91 17%,
+    rgb(167, 151, 147) 19%,
+    rgb(182, 170, 151) 21%,
+    rgb(200, 200, 157) 24%,
+    rgb(213, 223, 162) 27%,
+    rgb(200, 226, 169) 30%,
+    rgb(186, 230, 178) 33%,
+    rgb(164, 233, 198) 36%,
+    #8aeddb 39%,
+    #6ff0ef 42%,
+    #00ffea 45%,
+    #01e6e4 48%,
+    #01d0ce 51%,
+    #01b5b8 54%,
+    #1ba3a6 60%,
+    #269295 63%,
+    #2d7e82 66%,
+    #306c67 69%,
+    #2c5d59 73%,
+    #274f4b 77%,
+    #1e3c39 81%,
+    #162a28 85%,
+    #111b1b 89%,
+    #0f0f13 94%
+  );
+
+  --gradient-size: 101% 15%;
+
+  --gradient-pos: 0% 0%;
+}
+/* Fuente predeterminada de ejercicio */
+@font-face {
+  font-family: fp;
+  src: url(../fonts/Poppins.ttf);
+}
+
+/* Imagen de fondo que se adapta o alto da pantalla */
+body {
+  background-color: rgb(25, 25, 28);
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+}
+
+body,
+input,
+button {
+  color: beige;
+  font-family: fp;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  width: 100vw;
+}
+
+a {
+  text-decoration: none;
+  color: rgb(222, 222, 222);
+  font-weight: 600;
+}
+
+.inicio {
+  color: black;
+  font-size: 20px;
+}
+
+.h1 {
+  font-size: 44px;
+}
+
+.ciudad {
+  font-size: 34px;
+}
+
+.header__nav {
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+}
+
+.weather-icon {
+  width: 480px;
+}
+
+.icon__weather {
+  background: var(--ceo-gradient);
+  background-size: 900% 2%;
+  transition: background-position 2s ease-in-out;
+}
+
+.forecast__icono {
+  width: 64px;
+}
+
+.main {
+  display: flex;
+  justify-content: center;
+}
+
+.weather-cont {
+  border: 1px solid rgb(40, 64, 116);
+  text-align: center;
+  justify-content: space-evenly;
+  display: flex;
+  flex-direction: column;
+  width: 640px;
+  padding: 12px;
+}
+
+.forecast__card {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.datosCont {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 32px;
+}
+
+.cont-cast {
+  display: flex;
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: rgb(3, 4, 4);
+}
+
+.pronosticoContainer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: #269295 1px solid;
+}
+
+.linea {
+  align-items: center;
+  justify-content: space-evenly;
+  display: flex;
+}
+
+.linea-dat {
+  align-items: center;
+  justify-content: space-evenly;
+  display: flex;
+}
+
+.ceo {
+  display: flex;
+  justify-content: space-between;
+  background: var(--ceo-gradient);
+  background-size: var(--gradient-size);
+  width: 100%;
+  height: 48px;
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+  border: #269295 1px solid;
+}
+
+span {
+  padding: 6px;
+  border-radius: 2px;
+  background-color: rgba(32, 31, 27, 0);
+  text-shadow: #0f0f13 1px 1px 2px;
+}
+
+p {
+  text-align: start;
+  border: #269295 1px solid;
+  padding: 8px;
+  width: 100%;
+}
+
+.sunrise {
+  color: #d5dfa2;
+  border: none;
+}
+
+.sunset {
+  color: #0f0f13;
+  border: none;
+}
+
+.sunr-cont,
+.suns-cont {
+  display: flex;
+  align-items: center;
+}
+
+#error {
+  margin: 0 auto;
+  font-size: 28px;
+  position: fixed;
+  top: 33%;
+}
+
+.forecast__card {
+  border: #269295 1px solid;
+}
+
+/* media queries responsive */
+@media (max-width: 540px) {
+  .linea {
+    width: 100%;
+    /* Cambiamos a disposicion das lineas a columnas */
+    flex-direction: column;
+  }
+
+  .colu {
+    margin: 0 auto;
+  }
+
+  .data__input {
+    width: 100%;
+    display: flex;
+    height: 48px;
+  }
+
+  .tarxeta__formulario {
+    gap: 8px;
+    margin: 0 auto;
+  }
+
+  .main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 36px;
+  }
+
+  .cont__formu {
+    padding: 0px;
+    gap: 4px;
+  }
+
+  .linea__input {
+    flex-direction: column-reverse;
+  }
+
+  body {
+    height: 150vh;
+  }
+}
